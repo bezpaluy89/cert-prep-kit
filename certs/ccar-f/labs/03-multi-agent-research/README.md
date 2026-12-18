@@ -10,7 +10,7 @@
 
 **Scenario:** S3, a multi-agent research system
 
-Build a coordinator that answers a research question by delegating to specialized subagents. Use the **Claude Agent SDK** (Python: `claude-agent-sdk`).
+Build a coordinator that answers a research question by delegating to specialized subagents. Use the **Claude Agent SDK**. It ships for TypeScript (`@anthropic-ai/claude-agent-sdk`) and Python (`claude-agent-sdk`), not Go, so this one lab is in TypeScript. The exam tests Agent SDK concepts (subagent definitions, the tool that spawns them, hooks, sessions), so use the real SDK rather than rebuilding it in Go. Put the code in `03-multi-agent-research/` with its own `package.json`.
 
 ## Design
 

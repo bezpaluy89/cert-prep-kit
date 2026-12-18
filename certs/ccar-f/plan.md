@@ -9,12 +9,21 @@
 
 | Minutes | Activity | Command |
 |---|---|---|
+| 5–10 | Re-test mistakes that are due (spaced repetition) | `/cert-quiz due`, which `/cert-study next` also starts with |
 | 15 | Lesson on today's task statement | `/cert-study next` |
-| 40 | Lab work | (in `labs/`) |
-| 15 | 8–10 questions | `/cert-quiz <task-id>` or `/cert-quiz weak` |
-| 5 | Re-read new entries in `mistakes.md` | |
+| 35–40 | Lab work | (in `labs/`) |
+| 15 | 8–10 questions; every miss gets a detailed breakdown | `/cert-quiz <task-id>` or `/cert-quiz weak` |
 
-Sunday is optional: run `/cert-review` on the week's domain, or rest.
+**How mistakes come back:**
+- Every missed or guessed question gets a full breakdown: why you picked it, the misconception behind it, the clue in the scenario, and all four options compared. A new variant question follows right away.
+- The miss is logged in `mistakes.md` and re-tested with a *new* question after 1, 3, 7 and 14 days. A miss at any point sends it back to day 1.
+- Saturday's `/cert-review <domain>` finds misconceptions that keep coming back and drills them.
+- Week 8 is reserved for the stubborn ones.
+
+**Sunday (optional, 30–45 min): mistake clinic.**
+1. `/cert-quiz due`
+2. `/cert-review` on the week's domain
+3. Read your `cheatsheet.md`
 
 ## Week 1 (Dec 21–27): foundations and baseline
 
@@ -91,22 +100,22 @@ Sunday is optional: run `/cert-review` on the week's domain, or rest.
 | Wed | 5.4 lesson: large-codebase context (reuse lab 05). |
 | Thu | 5.5 and 5.6 lessons: human review design and provenance. |
 | Fri | `/cert-quiz D5` (20 questions). |
-| Sat | **Mock 1:** `/cert-quiz mock`, 60 questions in 120 minutes, in one sitting. |
+| Sat | **Mock 1:** `/cert-quiz mock`, 60 questions in 120 minutes, in one sitting. Afterwards, a detailed breakdown of every miss (the rest go into the due queue). |
 
 ## Week 8 (Feb 8–14): close the gaps
 
 | Day | Task |
 |---|---|
-| Mon | `/cert-review all`. Choose the 3 weakest task statements. |
+| Mon | Clear every overdue item with `/cert-quiz due`. Then `/cert-review all`: choose the 3 weakest task statements and the stubborn misconceptions. |
 | Tue | Redo the weakest lab parts, then `/cert-quiz weak`. |
 | Wed | Same, for the next weak area. |
-| Thu | Community simulator, one timed run. It gives you a second, independent question style. |
+| Thu | Community simulator, one timed run. It gives you a second, independent question style. Tell `/cert-quiz` about your misses there (the gist in your own words), so they go into the due queue too. |
 | Fri | `/cert-quiz weak` (20 questions). |
-| Sat | **Mock 2:** `/cert-quiz mock`. |
+| Sat | **Mock 2:** `/cert-quiz mock`, with a breakdown of every miss. Compare per-domain results with mock 1. |
 
 ## Week 9 (Feb 15–21): buffer and booking
 
-- Ready? Book the exam for the following week, re-read `/cert-review all`, and do light quizzes only.
+- Ready? Book the exam for the following week. Keep doing `/cert-quiz due` daily, re-read `cheatsheet.md`, and do light quizzes only.
 - Not ready? Run one more gap cycle (week 8 again), then book.
 
 ## Readiness criteria (book when all are true)
@@ -115,4 +124,5 @@ Sunday is optional: run `/cert-review` on the week's domain, or rest.
 - [ ] Two mocks scored 80% raw or more, and no domain fell below 70%.
 - [ ] Every lab's acceptance criteria are met.
 - [ ] No anti-pattern tag in `mistakes.md` has come up 3 or more times in the last 2 weeks.
+- [ ] No overdue entries in `mistakes.md`, and no entry from before week 7 is still in box 1.
 - [ ] Eligibility is confirmed and the exam guide version has been re-checked.

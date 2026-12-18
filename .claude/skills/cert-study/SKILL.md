@@ -8,6 +8,15 @@ argument-hint: "[cert-id] [objective-id | next | lab <NN> | review <path>]"
 
 Follow the "Before every session" steps in `CLAUDE.md` to resolve the cert and load the profile, cert facts and progress.
 
+## 0. Due mistakes first
+
+Count the `mistakes.md` entries whose "Next review" is today or earlier.
+
+- If there are any, say so ("3 mistakes are due for review, about 5 minutes"), and run them first, following `cert-quiz` due mode (`.claude/skills/cert-quiz/SKILL.md`, section 3). Then continue with the lesson.
+- If the learner wants to skip them today, respect that, but mention that they'll pile up.
+
+If today's objective has open entries in `mistakes.md` (from earlier quizzes or lab reviews), weave their "Misconception" into the lesson. Address it explicitly in step 3.4.
+
 ## 1. Pick what to study
 
 | Argument | Meaning |
@@ -53,7 +62,7 @@ Afterwards, update the objective's row in `progress.md`:
 1. Read the learner's code and the lab's acceptance criteria.
 2. If it's runnable and safe, run it or its tests (ask before anything that calls a paid API).
 3. Report each acceptance criterion as met or not met, with `file:line` references.
-4. Name any anti-pattern you see, using its AP tag, and add an entry for it in `mistakes.md` (scenario `-`, task-id of the objective).
+4. Name any anti-pattern you see, using its AP tag, and add an entry for it in `mistakes.md` (scenario `-`, task-id of the objective, box 1). Fill in "Misconception" from what the code reveals. It will come back in `due` reviews like a quiz miss.
 5. Give the next improvement as a hint, not a patch. Write solution code only if the learner asks explicitly after trying.
 
 ## 5. Close

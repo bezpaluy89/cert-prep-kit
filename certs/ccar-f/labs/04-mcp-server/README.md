@@ -8,7 +8,7 @@ Move lab 01's backend into an MCP server, so any MCP host (Claude Code, Claude D
 ## Tasks
 
 1. **Server.**
-   - Write a Python MCP server (official `mcp` SDK) exposing `verify_customer`, `lookup_order`, `search_orders` and `issue_refund`.
+   - Write a Go MCP server with the official SDK `github.com/modelcontextprotocol/go-sdk`, exposing `verify_customer`, `lookup_order`, `search_orders` and `issue_refund`. Reuse the backend from lab 01.
    - Use the stdio transport.
 2. **Descriptions.** Each tool description states:
    - purpose, inputs and output shape;
@@ -38,6 +38,6 @@ Move lab 01's backend into an MCP server, so any MCP host (Claude Code, Claude D
 
 ## Hints
 
-- MCP docs and Python SDK: https://modelcontextprotocol.io
+- MCP docs and spec: https://modelcontextprotocol.io. Go SDK and examples: https://github.com/modelcontextprotocol/go-sdk
 - Claude Code MCP docs (scopes, `.mcp.json`, env expansion, output limits): https://code.claude.com/docs (MCP)
 - Test with the MCP Inspector before connecting it to Claude Code.

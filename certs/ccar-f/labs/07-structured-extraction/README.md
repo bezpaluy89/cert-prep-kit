@@ -14,12 +14,12 @@ Extract invoice data from 20 short text invoices. Write them yourself, and make 
 
 ## Tasks
 
-1. **Schema.** Define the invoice schema (Pydantic or JSON Schema). Include:
+1. **Schema.** Define the invoice schema (a Go struct plus the matching JSON Schema). Include:
    - nullable fields for data that may be missing;
    - `document_type` with `"invoice" | "credit_note" | "other"`;
    - `currency` with an `"unclear"` option;
    - both `stated_total` and `line_items[]`.
-2. **Structured output.** Get schema-valid JSON with structured outputs (`output_config.format`, or `client.messages.parse` with a Pydantic model). Try `strict: true` on a tool as the alternative, and note the difference.
+2. **Structured output.** Get schema-valid JSON with structured outputs (`OutputConfig.Format` with a JSON schema), then unmarshal it into your struct. Try `Strict: anthropic.Bool(true)` on a tool as the alternative, and note the difference.
 3. **Explicit criteria and few-shot.**
    - Write explicit rules for the ambiguous cases (what counts as a credit note, how to treat tax).
    - Add 2–3 varied examples covering edge cases, each with a short reason.

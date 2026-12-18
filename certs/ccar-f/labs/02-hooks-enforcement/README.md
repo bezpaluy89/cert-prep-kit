@@ -28,5 +28,5 @@ Prompts are probabilistic. Hooks run every time. Here you'll make Claude Code en
 ## Hints
 
 - Read the hooks reference before writing anything. Event names, matcher syntax, input fields and output options are all documented there, and they change: https://code.claude.com/docs (Hooks).
-- Test the script by piping sample JSON into it before wiring it up.
+- Write the hook as a small Go program (`go build` it, and point the hook command at the binary) or a short shell script. Test it by piping sample JSON into it before wiring it up.
 - `/hooks` in Claude Code shows what's loaded.

@@ -17,5 +17,6 @@ Each lab practices a few task statements from `../blueprint.md`. The labs build 
 ## Rules
 
 - Write the code yourself. `/cert-study review <path>` reviews it against the acceptance criteria, and `/cert-study lab <NN>` gives hints.
+- Labs are in Go (one module: `go.mod` in this folder; run `go run ./<lab-dir>`). Lab 03 is TypeScript, because the Claude Agent SDK has no Go version. Labs 02, 05 and 06 configure Claude Code and work with any language.
 - Never commit keys. `.env` is gitignored.
 - The API calls in these labs cost money, so watch `usage` in responses. Each lab is designed to stay well under a few dollars.

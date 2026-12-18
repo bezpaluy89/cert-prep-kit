@@ -8,7 +8,8 @@ This repository prepares one learner for a sequence of certification exams. Each
 | `blueprint.md` | Domains, then task statements or objectives, then labs, then wrong-answer patterns |
 | `plan.md` | Week-by-week plan and readiness criteria |
 | `progress.md` | Status and confidence per objective |
-| `mistakes.md` | Mistake log; quizzes and recaps read it |
+| `mistakes.md` | Mistake log with a spaced-repetition schedule (Leitner boxes) |
+| `cheatsheet.md` | Personal "if X, prefer Y over Z" rules built from the learner's own mistakes, written by `/cert-review` |
 | `resources.md` | Official sources first, then courses and community material |
 | `sessions/` | One log file per quiz or mock session |
 | `labs/` | Optional. Hands-on labs, each with a README and acceptance criteria |

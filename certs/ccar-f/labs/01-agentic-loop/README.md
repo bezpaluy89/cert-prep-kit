@@ -7,11 +7,11 @@ You'll write the loop yourself, without the SDK's tool runner. The exam expects 
 
 ## Starting point
 
-`agent.py` has the fake data, three tool schemas and a working `execute_tool()`. The loop in `run_agent()` is yours to write. Look for the `TODO` markers.
+`main.go` has the fake data, three tool schemas and a working `executeTool()`. The loop in `runAgent()` is yours to write. Look for the `TODO` markers. They name the SDK symbols you need.
 
 ```bash
-source ../../../../.venv/bin/activate   # the venv from lab 00
-python agent.py "Hi, I'm alice@example.com, phone +380501112233. Order A-1001 arrived broken, I want my money back."
+cd certs/ccar-f/labs
+go run ./01-agentic-loop "Hi, I'm alice@example.com, phone +380501112233. Order A-1001 arrived broken, I want my money back."
 ```
 
 ## Part A: the loop (1.1)
@@ -56,5 +56,6 @@ All checkboxes above are met, plus:
 ## Hints
 
 - The current default model rejects forced `tool_choice` (`any` or `tool`). Use `auto` and steer the model in the prompt. `strict: true` on a tool keeps its arguments schema-valid.
-- The starter enables server-side refusal fallbacks (`fallbacks="default"`). Keep it, and still handle `stop_reason == "refusal"`.
-- Docs: Tool use overview, and "How to implement tool use", at https://platform.claude.com/docs
+- The starter enables server-side refusal fallbacks (`Fallbacks: anthropic.BetaFallbacksParamOfDefault()`). Keep it, and still handle `BetaStopReasonRefusal`.
+- Write a table-driven test for `executeTool` and for your refund gate. They need no API calls.
+- Docs: Tool use overview, and "How to implement tool use", at https://platform.claude.com/docs. Go SDK examples: https://github.com/anthropics/anthropic-sdk-go/tree/main/examples

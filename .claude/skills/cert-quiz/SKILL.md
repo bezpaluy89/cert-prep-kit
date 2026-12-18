@@ -1,18 +1,22 @@
 ---
 name: cert-quiz
-description: Quiz the learner on the active certification with original scenario-based multiple-choice questions — one at a time, with an explanation of every wrong option — or run a full timed mock exam. Logs every miss to the cert's mistake log. Use for practice questions, drilling weak areas, or exam simulation.
-argument-hint: "[cert-id] [domain | objective-id | scenario | weak | mock] [count]"
+description: Quiz the learner on the active certification with original scenario-based multiple-choice questions — one at a time, with a detailed breakdown of every miss — re-test logged mistakes on a spaced-repetition schedule, or run a full timed mock exam. Use for practice questions, reviewing due mistakes, drilling weak areas, or exam simulation.
+argument-hint: "[cert-id] [due | domain | objective-id | scenario | weak | mock] [count]"
 ---
 
 # Quiz
 
-Follow the "Before every session" steps in `CLAUDE.md`. Also read the cert's `blueprint.md` and [references/question-guide.md](references/question-guide.md).
+Follow the "Before every session" steps in `CLAUDE.md`. Also read:
+- the cert's `blueprint.md`;
+- [references/question-guide.md](references/question-guide.md), for how to write questions;
+- [references/mistake-breakdown.md](references/mistake-breakdown.md), for how to handle a miss.
 
 ## 1. Choose the mode
 
 | Argument | Questions drawn from | Default count |
 |---|---|---|
 | (none) | All domains, weighted by `cert.md` weights | 10 |
+| `due` | Entries in `mistakes.md` whose "Next review" is today or earlier, oldest first | all due, max 10 |
 | `D<n>` | That domain | 10 |
 | `<objective-id>` | That objective | 5 |
 | `S<n>` | One scenario across its domains | 10 |
@@ -21,9 +25,11 @@ Follow the "Before every session" steps in `CLAUDE.md`. Also read the cert's `bl
 
 A trailing number overrides the count.
 
-## 2. Practice mode (everything except `mock`)
+**Every mode except `mock` starts the same way:** if any mistakes are due, say how many, and offer to review them first. Due reviews always take priority over new material.
 
-1. Before writing questions on product details, verify the facts against the official docs in `resources.md` (see `cert-study` step 2).
+## 2. Practice mode (everything except `due` and `mock`)
+
+1. Before writing questions on product details, verify the facts against the official docs in `resources.md`.
 2. Ask **one question at a time**. Format:
    ```
    Q3/10 · <objective-id> · <scenario>
@@ -34,36 +40,56 @@ A trailing number overrides the count.
    C) …
    D) …
    ```
-3. Wait for the answer. Then:
-   - Say whether it's correct.
-   - Explain why the correct option is best.
-   - Explain **why each other option is worse**, one line each, naming the AP tag where it applies.
-   - Give one "rule to remember" sentence.
-4. If the answer was wrong, or the learner says they guessed, add an entry to `mistakes.md` in its documented format. If the same pattern is already logged, add today's date to its "Seen again" line instead of duplicating it.
-5. Don't repeat a question from earlier sessions. Skim the cert's `sessions/` logs for the same objective.
+3. Wait for the answer. Ask how sure the learner was: *sure*, *unsure* or *guessed*. Accept it with the answer ("B, unsure").
+4. **Correct and sure:** confirm briefly. Give one line on why the best option wins and one line on the most tempting distractor.
+5. **Wrong, unsure, or guessed:** run the full breakdown from `references/mistake-breakdown.md`, including the follow-up variant question. Then log the entry (step 5).
+6. Don't repeat a question from earlier sessions. Skim the cert's `sessions/` logs for the same objective.
 
-## 3. Mock mode
+## 3. Due mode: spaced review of past mistakes
+
+For each due entry in `mistakes.md`:
+
+1. Write a **new** question that tests the same pattern: the same objective and AP tag, but a different scenario, wording and correct letter. Never re-ask the original question. The goal is to check that the rule transfers.
+2. Ask it as in practice mode.
+3. **Correct and sure:**
+   - move the entry up one box and set the next review date (schedule in `mistakes.md`);
+   - add `date ✓` to "Review history";
+   - say what box it moved to and when it comes back.
+4. **Wrong, unsure, or guessed:**
+   - run the full breakdown;
+   - compare the learner's reasoning with the logged "Why I picked it" and "Misconception", and say whether it's the same misconception or a new one;
+   - send the entry back to box 1 and add the date to "Seen again" and `date ✗` to "Review history";
+   - if it's a new misconception, update the entry's "Misconception" and "Rule to remember".
+5. After the last due item, summarize: how many cleared, how many sent back, and the next due date.
+
+## 4. Mock mode
 
 1. Record the start time with `date`, and tell the learner the time limit.
 2. Pick the scenarios and the domain mix as described in `cert.md`.
 3. Ask the questions one at a time, numbered, **with no feedback**. Accept "skip" and "flag".
 4. At the end, or when time is up (check with `date` every 10 questions):
    - Show the raw score, the percentage per domain, and the time used.
-   - Review every wrong answer and every flagged one, as in practice mode.
-   - Log the misses to `mistakes.md`.
+   - **Mistake review:** for every wrong or flagged answer, run the breakdown from `references/mistake-breakdown.md`. Group them by domain, worst domain first.
+   - If there are more than 10 misses, cover the first 10 in full now. Log the rest as box-1 entries with a short breakdown, and say they will come up in the next `due` sessions.
    - Add a row to the mock table in `progress.md`.
 
-## 4. Save the session
+## 5. Log the session
 
-Write `sessions/YYYY-MM-DD-<mode>-<n>.md` with:
-- the mode and score;
-- each question's objective, scenario, the correct letter, the learner's letter, and a one-line gist.
+**Mistakes:**
+- Add one `mistakes.md` entry per miss or guess, in its documented format, with the next `M-<n>` ID.
+- Box 1, next review tomorrow.
+- If an entry with the same objective and AP tag is still open (not `done`), update it instead of adding a duplicate. Add the date to "Seen again", and reset it to box 1.
+
+**Session file:** write `sessions/YYYY-MM-DD-<mode>-<n>.md` with:
+- the mode, the score, and the sure / unsure / guessed counts;
+- for each question: the objective, scenario, correct letter, learner's letter, confidence, a one-line gist, and the `M-<n>` ID if one was logged.
 
 Keep the full question text out of the log. The gist is enough to avoid repeats.
 
-Update `progress.md`: "Last quiz" per objective covered, and "Last quiz %" in the domain summary.
+**Progress:** update `progress.md`: "Last quiz" per objective covered, and "Last quiz %" in the domain summary.
 
-End with:
+**End with:**
 - the score;
-- the two weakest objectives;
-- the suggested next command (usually `/cert-study <id>` or `/cert-quiz weak`).
+- the misconceptions found today, one line each;
+- the number of items due tomorrow;
+- the suggested next command.
