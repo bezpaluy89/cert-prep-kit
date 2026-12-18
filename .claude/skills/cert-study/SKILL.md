@@ -6,6 +6,8 @@ argument-hint: "[cert-id] [objective-id | next | lab <NN> | review <path>]"
 
 # Study session
 
+**Paths.** `progress.md`, `mistakes.md`, `results.jsonl`, `cheatsheet.md` and `sessions/` are the cert's state files in `data/<id>/`. `cert.md`, `blueprint.md`, `plan.md`, `resources.md` and `labs/` are its definitions in `certs/<id>/`. The profile is `data/profile.md`. See `CLAUDE.md`.
+
 Follow the "Before every session" steps in `CLAUDE.md` to resolve the cert and load the profile, cert facts and progress.
 
 ## 0. Due mistakes first
@@ -37,7 +39,7 @@ For every product-specific fact you plan to state (a parameter name, a CLI flag,
 
 ## 3. Lesson (about 15 minutes)
 
-Use this structure. Keep each part short, and use the language from `profile.md`.
+Use this structure. Keep each part short, and use the language from `data/profile.md`.
 
 1. **The idea in two or three sentences.** What problem it solves.
 2. **The decision it tests.** What choice an architect makes here, and what the criteria are.
@@ -69,3 +71,7 @@ Afterwards, update the objective's row in `progress.md`:
 
 - Suggest the next step: the quiz for this objective (`/cert-quiz <id>`) or the next lab step.
 - Keep the closing message to three lines or fewer.
+
+## Finally
+
+Commit the state changes in `data/`, as described under "After every session" in `CLAUDE.md`.
