@@ -6,6 +6,8 @@ argument-hint: "[cert-id] [domain | all]"
 
 # Review and readiness
 
+**Paths.** `progress.md`, `mistakes.md`, `results.jsonl`, `cheatsheet.md` and `sessions/` are the cert's state files in `data/<id>/`. `cert.md`, `blueprint.md`, `plan.md`, `resources.md` and `labs/` are its definitions in `certs/<id>/`. The profile is `data/profile.md`. See `CLAUDE.md`.
+
 Follow the "Before every session" steps in `CLAUDE.md`. Then read:
 - the cert's whole `mistakes.md` and `progress.md`;
 - the readiness criteria in `plan.md`;
@@ -48,9 +50,9 @@ Write it in the profile language and keep it to one or two screens:
 2. **Concept gaps:** the objectives to re-study, each with the `/cert-study <id>` command and the lab section to redo.
 3. **Five drill questions** aimed at the stubborn and recurring groups, asked one at a time.
    - Use the breakdown from `.claude/skills/cert-quiz/references/mistake-breakdown.md` on every miss.
-   - Update the boxes the same way `due` mode does.
+   - Update the boxes the same way `due` mode does, and append each answer to `results.jsonl` with `"mode":"review"`.
 4. **Personal decision cheat sheet:** a table of "if the scenario says X, prefer Y over Z", built from this learner's own mistakes rather than generic advice.
-   - Save it to `cheatsheet.md` in the cert folder.
+   - Save it to `cheatsheet.md` in `data/<id>/`.
    - Merge new rows into the existing file rather than overwriting it.
 
 ## 4. Readiness verdict (for `all`, or when asked)
@@ -63,6 +65,10 @@ Report:
 
 Write the verdict and today's date into the "Readiness verdict" section of `progress.md`.
 
-When the verdict is **Ready to book**, remind the learner to re-check the official guide version and the eligibility rules before booking. After they pass, update the roadmap in `profile.md` and offer `/cert-setup` for the next cert.
+When the verdict is **Ready to book**, remind the learner to re-check the official guide version and the eligibility rules before booking. After they pass, update the roadmap in `data/profile.md` and offer `/cert-setup` for the next cert.
 
 Never delete entries in `mistakes.md`. The history stays useful for related certs.
+
+## Finally
+
+Commit the state changes in `data/`, as described under "After every session" in `CLAUDE.md`.

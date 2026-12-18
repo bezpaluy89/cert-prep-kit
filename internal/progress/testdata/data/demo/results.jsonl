@@ -1,0 +1,6 @@
+{"ts":"2026-12-01T19:00:00Z","session":"2026-12-01-practice-1","mode":"practice","objective":"1.1","domain":"D1","correct":false,"confidence":"sure"}
+{"ts":"2026-12-01T19:05:00Z","session":"2026-12-01-practice-1","mode":"practice","objective":"1.1","correct":true,"confidence":"unsure"}
+
+{"ts":"2026-12-12T19:00:00Z","session":"2026-12-12-mock-1","mode":"mock","objective":"1.2","domain":"D1","correct":true,"confidence":"sure"}
+{"ts":"2026-12-12T19:10:00Z","session":"2026-12-12-mock-1","mode":"mock","objective":"2.1","domain":"D2","correct":false,"confidence":"guessed"}
+{"ts":"2026-12-14T19:00:00Z","session":"2026-12-14-due-1","mode":"due","objective":"2.1","domain":"D2","correct":true,"confidence":"sure","mistake_id":"M-3"}

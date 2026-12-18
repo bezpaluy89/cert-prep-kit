@@ -1,8 +1,17 @@
-# CCAR-F plan: 8 weeks plus a buffer week
+# CCAR-F plan: 8 weeks plus a buffer week (shorter after CCDV-F)
+
+**Order:** this is the second cert in the roadmap, after CCDV-F. The weeks have no fixed dates. Set them when you start, and `/cert-study next` counts from the start date in `data/ccar-f/progress.md`.
+
+**After passing CCDV-F:** task statements marked `(overlaps ccdv-f …)` in `blueprint.md` need only a 5-minute review plus `/cert-quiz <id>`. If the quiz scores 80% or more, mark them `done`. That frees most of weeks 1, 4 and 6. Spend the time on what is new for an architect:
+- multi-agent design (1.2, 1.3, 1.6);
+- escalation and reliability (5.2, 5.3, 5.5);
+- the scenario-based question style.
+
+A realistic length after CCDV-F is 4–5 weeks.
 
 **Assumptions:**
 - 1–1.5 hours a day, 6 days a week.
-- No prior Claude API, Agent SDK or MCP experience, so week 1 builds the foundations.
+- No prior Claude API, Agent SDK or MCP experience, so week 1 builds the foundations. If CCDV-F is done first, keep only the eligibility check and the baseline quiz from week 1.
 - The domain order follows the exam weights and dependencies: D1 is the heaviest, and D2 and D5 build on it.
 
 ## Daily rhythm
@@ -25,7 +34,7 @@
 2. `/cert-review` on the week's domain
 3. Read your `cheatsheet.md`
 
-## Week 1 (Dec 21–27): foundations and baseline
+## Week 1: foundations and baseline
 
 | Day | Task |
 |---|---|
@@ -36,18 +45,18 @@
 | Fri | Anthropic Academy, "Introduction to Model Context Protocol". |
 | Sat | **Baseline:** `/cert-quiz` with 30 questions across all domains. Don't study for it. The result decides where extra time goes. |
 
-## Week 2 (Dec 28–Jan 3): D1, the agentic loop and enforcement (lighter holiday week)
+## Week 2: D1, the agentic loop and enforcement
 
 | Day | Task |
 |---|---|
 | Mon | 1.1 lesson. Start [labs/01-agentic-loop](labs/01-agentic-loop/README.md). |
 | Tue | Finish lab 01: the loop handles `end_turn`, `tool_use`, `max_tokens` and `refusal`. |
 | Wed | 1.4 lesson. In lab 01, add a code-level prerequisite (no refund before identity is verified) and a structured handoff. |
-| Thu | Holiday, or catch up. |
-| Fri | Holiday, or catch up. |
+| Thu | 1.4 continued: test the structured handoff with 3 escalation cases. |
+| Fri | `/cert-quiz 1.1` and `/cert-quiz 1.4`. |
 | Sat | 1.5 lesson. Do [labs/02-hooks-enforcement](labs/02-hooks-enforcement/README.md). Then `/cert-quiz D1`. |
 
-## Week 3 (Jan 4–10): D1, multi-agent systems and sessions
+## Week 3: D1, multi-agent systems and sessions
 
 | Day | Task |
 |---|---|
@@ -58,7 +67,7 @@
 | Fri | 1.7 lesson. Experiment with resume, fork, and starting fresh with a summary. |
 | Sat | `/cert-quiz D1` (20 questions), then `/cert-review D1`. |
 
-## Week 4 (Jan 11–17): D2, tools and MCP
+## Week 4: D2, tools and MCP
 
 | Day | Task |
 |---|---|
@@ -69,7 +78,7 @@
 | Fri | 2.5 lesson: built-in tools and incremental codebase exploration. |
 | Sat | `/cert-quiz D2` (20 questions), then `/cert-review D2`. |
 
-## Week 5 (Jan 18–24): D3, Claude Code
+## Week 5: D3, Claude Code
 
 | Day | Task |
 |---|---|
@@ -80,7 +89,7 @@
 | Fri | Lab 06: JSON output, an independent reviewer, a per-file pass, then a cross-file pass. |
 | Sat | `/cert-quiz D3` (20 questions), then `/cert-review D3`. |
 
-## Week 6 (Jan 25–31): D4, prompts and structured output
+## Week 6: D4, prompts and structured output
 
 | Day | Task |
 |---|---|
@@ -91,7 +100,7 @@
 | Fri | 4.6 lesson: multi-pass review (connects to lab 06). |
 | Sat | `/cert-quiz D4` (20 questions), then `/cert-review D4`. |
 
-## Week 7 (Feb 1–7): D5, context and reliability, plus the first mock
+## Week 7: D5, context and reliability, plus the first mock
 
 | Day | Task |
 |---|---|
@@ -102,7 +111,7 @@
 | Fri | `/cert-quiz D5` (20 questions). |
 | Sat | **Mock 1:** `/cert-quiz mock`, 60 questions in 120 minutes, in one sitting. Afterwards, a detailed breakdown of every miss (the rest go into the due queue). |
 
-## Week 8 (Feb 8–14): close the gaps
+## Week 8: close the gaps
 
 | Day | Task |
 |---|---|
@@ -113,7 +122,7 @@
 | Fri | `/cert-quiz weak` (20 questions). |
 | Sat | **Mock 2:** `/cert-quiz mock`, with a breakdown of every miss. Compare per-domain results with mock 1. |
 
-## Week 9 (Feb 15–21): buffer and booking
+## Week 9: buffer and booking
 
 - Ready? Book the exam for the following week. Keep doing `/cert-quiz due` daily, re-read `cheatsheet.md`, and do light quizzes only.
 - Not ready? Run one more gap cycle (week 8 again), then book.

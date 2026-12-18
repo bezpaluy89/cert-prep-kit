@@ -2,7 +2,9 @@
 
 This file maps each domain to its task statements, the labs that practice them, and the anti-patterns that show up as wrong answers.
 
-Task statement titles here are paraphrased. **Check the IDs and titles against the official exam guide** and fix any mismatch. The guide is linked in `resources.md`.
+Task statement titles here are paraphrased. The IDs match the official exam guide v1.1 (checked 2026-12-18), which is linked in `cert.md` and `resources.md`.
+
+`(overlaps ccdv-f X)` marks task statements that CCDV-F also tests. If you have already passed CCDV-F, cover these with a short review and a quiz instead of a full lesson.
 
 ## Scenarios (4 of these 6 appear on each exam)
 
@@ -19,56 +21,56 @@ Task statement titles here are paraphrased. **Check the IDs and titles against t
 
 | ID | Task statement | Lab |
 |---|---|---|
-| 1.1 | Run an agentic loop driven by `stop_reason`, returning tool results by `tool_use_id` and flagging errors with `is_error` | 01 |
-| 1.2 | Orchestrate multiple agents hub-and-spoke: the coordinator decomposes, delegates, aggregates and handles errors | 03 |
-| 1.3 | Spawn subagents and pass them the context they need explicitly, since they inherit none; run them in parallel | 03 |
-| 1.4 | Enforce workflows in code (prerequisites, gates) instead of prompts; write structured handoffs to humans | 01, 02 |
-| 1.5 | Use hooks (PreToolUse, PostToolUse, Stop) to block, allow or transform tool calls and results | 02 |
-| 1.6 | Choose between fixed prompt chaining and dynamic decomposition; split large reviews per file, then do a cross-file pass | 03, 06 |
-| 1.7 | Manage sessions: resume, fork, or start fresh with a structured summary when context goes stale | 05 |
+| 1.1 | Run an agentic loop driven by `stop_reason`, returning tool results by `tool_use_id` and flagging errors with `is_error` (overlaps ccdv-f 1.3) | 01 |
+| 1.2 | Orchestrate multiple agents hub-and-spoke: the coordinator decomposes, delegates, aggregates and handles errors (overlaps ccdv-f 1.1) | 03 |
+| 1.3 | Spawn subagents and pass them the context they need explicitly, since they inherit none; run them in parallel (overlaps ccdv-f 1.3) | 03 |
+| 1.4 | Enforce workflows in code (prerequisites, gates) instead of prompts; write structured handoffs to humans (overlaps ccdv-f 1.2, 7.2) | 01, 02 |
+| 1.5 | Use hooks (PreToolUse, PostToolUse, Stop) to block, allow or transform tool calls and results (overlaps ccdv-f 1.2, 7.2) | 02 |
+| 1.6 | Choose between fixed prompt chaining and dynamic decomposition; split large reviews per file, then do a cross-file pass (overlaps ccdv-f 1.1) | 03, 06 |
+| 1.7 | Manage sessions: resume, fork, or start fresh with a structured summary when context goes stale (overlaps ccdv-f 3.1) | 05 |
 
 ## D2 Tool Design & MCP Integration (18%)
 
 | ID | Task statement | Lab |
 |---|---|---|
-| 2.1 | Write tool descriptions that make selection unambiguous: purpose, inputs, outputs, edge cases, and how it differs from sibling tools | 01, 04 |
-| 2.2 | Return structured errors with a category, whether it's retryable, and a message; tell "no results" apart from "failed" | 04 |
-| 2.3 | Distribute tools across agents (about 4–5 per agent) and choose a `tool_choice` mode | 03, 04 |
-| 2.4 | Configure MCP servers: transports, scopes (`.mcp.json` vs user vs local), secrets through env expansion | 04 |
+| 2.1 | Write tool descriptions that make selection unambiguous: purpose, inputs, outputs, edge cases, and how it differs from sibling tools (overlaps ccdv-f 8.1) | 01, 04 |
+| 2.2 | Return structured errors with a category, whether it's retryable, and a message; tell "no results" apart from "failed" (overlaps ccdv-f 8.1) | 04 |
+| 2.3 | Distribute tools across agents (about 4–5 per agent) and choose a `tool_choice` mode (overlaps ccdv-f 8.1) | 03, 04 |
+| 2.4 | Configure MCP servers: transports, scopes (`.mcp.json` vs user vs local), secrets through env expansion (overlaps ccdv-f 8.2) | 04 |
 | 2.5 | Use Claude Code built-in tools well (Grep vs Glob vs Read vs Edit vs Bash) and explore codebases incrementally | 05 |
 
 ## D3 Claude Code Configuration & Workflows (20%)
 
 | ID | Task statement | Lab |
 |---|---|---|
-| 3.1 | Lay out the CLAUDE.md hierarchy (user, project, local, subdirectory), with imports and modular rules | 05 |
-| 3.2 | Build custom slash commands and skills, scope them to project or user, and decide skill vs command vs CLAUDE.md | 05 |
-| 3.3 | Write path-specific rules that load only for matching files | 05 |
-| 3.4 | Choose plan mode or direct execution; isolate noisy exploration in subagents | 05 |
+| 3.1 | Lay out the CLAUDE.md hierarchy (user, project, local, subdirectory), with imports and modular rules (overlaps ccdv-f 2.3, 3.1) | 05 |
+| 3.2 | Build custom slash commands and skills, scope them to project or user, and decide skill vs command vs CLAUDE.md (overlaps ccdv-f 3.2) | 05 |
+| 3.3 | Write path-specific rules that load only for matching files (overlaps ccdv-f 3.2) | 05 |
+| 3.4 | Choose plan mode or direct execution; isolate noisy exploration in subagents (overlaps ccdv-f 3.1) | 05 |
 | 3.5 | Refine iteratively: concrete examples, test-driven loops, the interview-first pattern | 05 |
-| 3.6 | Run Claude Code in CI/CD: non-interactive `-p`, structured JSON output, context for CI, an independent reviewer | 06 |
+| 3.6 | Run Claude Code in CI/CD: non-interactive `-p`, structured JSON output, context for CI, an independent reviewer (overlaps ccdv-f 2.3) | 06 |
 
 ## D4 Prompt Engineering & Structured Output (20%)
 
 | ID | Task statement | Lab |
 |---|---|---|
-| 4.1 | Replace vague instructions with explicit criteria and boundary cases | 07, 08 |
-| 4.2 | Use a few varied few-shot examples for ambiguous cases and formats | 07 |
-| 4.3 | Get structured output through JSON schemas (structured outputs or strict tools); use nullable and "unclear" values to avoid fabrication | 07 |
-| 4.4 | Run validation-retry loops that feed back specific errors; know when retrying can't help | 07 |
-| 4.5 | Use the Message Batches API: about 50% cheaper, no latency SLA, results matched by `custom_id`, resubmit only failures | 07 |
+| 4.1 | Replace vague instructions with explicit criteria and boundary cases (overlaps ccdv-f 6.2) | 07, 08 |
+| 4.2 | Use a few varied few-shot examples for ambiguous cases and formats (overlaps ccdv-f 6.2) | 07 |
+| 4.3 | Get structured output through JSON schemas (structured outputs or strict tools); use nullable and "unclear" values to avoid fabrication (overlaps ccdv-f 2.1, 6.3) | 07 |
+| 4.4 | Run validation-retry loops that feed back specific errors; know when retrying can't help (overlaps ccdv-f 6.3) | 07 |
+| 4.5 | Use the Message Batches API: about 50% cheaper, no latency SLA, results matched by `custom_id`, resubmit only failures (overlaps ccdv-f 2.1) | 07 |
 | 4.6 | Review in multiple passes with independent instances instead of same-session self-review | 06 |
 
 ## D5 Context Management & Reliability (15%)
 
 | ID | Task statement | Lab |
 |---|---|---|
-| 5.1 | Keep critical facts available in long interactions: a facts block, trimmed tool output, careful placement | 08 |
+| 5.1 | Keep critical facts available in long interactions: a facts block, trimmed tool output, careful placement (overlaps ccdv-f 6.1) | 08 |
 | 5.2 | Escalate on explicit criteria: the customer asks for a human, a policy gap, or repeated failure; ask clarifying questions when matches are ambiguous | 01, 08 |
 | 5.3 | Propagate errors across agents with context and partial results instead of failing silently | 03, 08 |
-| 5.4 | Manage context in large codebases: scratchpad files, subagent delegation, compaction, summaries | 05 |
+| 5.4 | Manage context in large codebases: scratchpad files, subagent delegation, compaction, summaries (overlaps ccdv-f 6.1) | 05 |
 | 5.5 | Design human review: stratified sampling, per-category accuracy, confidence calibrated on labeled data | 07, 08 |
-| 5.6 | Preserve provenance: map claims to sources, keep dates, flag conflicting sources | 03, 08 |
+| 5.6 | Preserve provenance: map claims to sources, keep dates, flag conflicting sources (overlaps ccdv-f 6.4) | 03, 08 |
 
 ## Wrong-answer patterns (anti-patterns)
 

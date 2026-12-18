@@ -6,6 +6,8 @@ argument-hint: "[cert-id] [due | domain | objective-id | scenario | weak | mock]
 
 # Quiz
 
+**Paths.** `progress.md`, `mistakes.md`, `results.jsonl`, `cheatsheet.md` and `sessions/` are the cert's state files in `data/<id>/`. `cert.md`, `blueprint.md`, `plan.md`, `resources.md` and `labs/` are its definitions in `certs/<id>/`. The profile is `data/profile.md`. See `CLAUDE.md`.
+
 Follow the "Before every session" steps in `CLAUDE.md`. Also read:
 - the cert's `blueprint.md`;
 - [references/question-guide.md](references/question-guide.md), for how to write questions;
@@ -32,14 +34,20 @@ A trailing number overrides the count.
 1. Before writing questions on product details, verify the facts against the official docs in `resources.md`.
 2. Ask **one question at a time**. Format:
    ```
-   Q3/10 · <objective-id> · <scenario>
-   <scenario setup, 2–5 sentences>
-   <question>
+   Q3/10 · <objective-id> · <scenario or "-">
+   <setup, 2–5 sentences; may include a short artifact: trace, error body, request JSON, usage numbers, config>
+   <question> (Select ONE. / Select TWO.)
    A) …
    B) …
    C) …
    D) …
+   (E) … only for multiple-response items)
    ```
+   Match the item style in `cert.md`:
+   - if the exam uses a scenario bank, set questions in those scenarios;
+   - if it uses artifacts and multiple-response items, include them in roughly the stated share.
+
+   A multiple-response answer counts as correct only if every selected option is right.
 3. Wait for the answer. Ask how sure the learner was: *sure*, *unsure* or *guessed*. Accept it with the answer ("B, unsure").
 4. **Correct and sure:** confirm briefly. Give one line on why the best option wins and one line on the most tempting distractor.
 5. **Wrong, unsure, or guessed:** run the full breakdown from `references/mistake-breakdown.md`, including the follow-up variant question. Then log the entry (step 5).
@@ -66,7 +74,7 @@ For each due entry in `mistakes.md`:
 
 1. Record the start time with `date`, and tell the learner the time limit.
 2. Pick the scenarios and the domain mix as described in `cert.md`.
-3. Ask the questions one at a time, numbered, **with no feedback**. Accept "skip" and "flag".
+3. Ask the questions one at a time, numbered, **with no feedback**. Accept "flag", and accept "skip" only if `cert.md` allows unanswered items.
 4. At the end, or when time is up (check with `date` every 10 questions):
    - Show the raw score, the percentage per domain, and the time used.
    - **Mistake review:** for every wrong or flagged answer, run the breakdown from `references/mistake-breakdown.md`. Group them by domain, worst domain first.
@@ -79,6 +87,11 @@ For each due entry in `mistakes.md`:
 - Add one `mistakes.md` entry per miss or guess, in its documented format, with the next `M-<n>` ID.
 - Box 1, next review tomorrow.
 - If an entry with the same objective and AP tag is still open (not `done`), update it instead of adding a duplicate. Add the date to "Seen again", and reset it to box 1.
+
+**Results:** append one line to `results.jsonl` per answered question, in the format in `CLAUDE.md`.
+- Use the session file name, without `.md`, as `session`.
+- Write the lines as you go, not only at the end, so an interrupted session still counts.
+- In mock mode, write them after the final answer.
 
 **Session file:** write `sessions/YYYY-MM-DD-<mode>-<n>.md` with:
 - the mode, the score, and the sure / unsure / guessed counts;
@@ -93,3 +106,7 @@ Keep the full question text out of the log. The gist is enough to avoid repeats.
 - the misconceptions found today, one line each;
 - the number of items due tomorrow;
 - the suggested next command.
+
+## Finally
+
+Commit the state changes in `data/`, as described under "After every session" in `CLAUDE.md`.

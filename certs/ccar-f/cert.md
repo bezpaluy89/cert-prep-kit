@@ -5,7 +5,8 @@ id: ccar-f
 vendor: Anthropic
 exam_code: CCAR-F
 official_page: https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification
-guide_version_checked: "v1.x, checked 2026-12-18. Re-check before booking."
+official_guide: https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf
+guide_version_checked: "v1.1, effective November 2026, read 2026-12-18. Re-check before booking."
 questions: 60
 duration_minutes: 120
 format: multiple choice, one best answer out of four
@@ -33,6 +34,6 @@ The task statements, scenarios and anti-patterns are in [blueprint.md](blueprint
 
 - 60 questions: 4 scenarios drawn at random from S1–S6, 15 questions each.
 - Within each scenario, spread the questions so the domain mix roughly follows the weights.
-- 120-minute limit. Give no feedback until the end.
+- 120-minute limit. Give no feedback until the end. The real exam requires an answer to every question, so allow "flag" but not "skip".
 - Report the raw score and a percentage per domain.
 - A raw score of 80% or more is a pass signal. The real cut score is scaled and not published as a percentage.
