@@ -2,19 +2,21 @@
 
 **Goal:** a working Go setup that can call the Claude API, and a first look at the response object.
 
-All Go labs share one module, `certs/ccar-f/labs/go.mod`, with the official SDK `github.com/anthropics/anthropic-sdk-go/v2`. Run them from `certs/ccar-f/labs` with `go run ./<lab-dir>`.
+All Go labs share one module, `certs/ccar-f/labs/go.mod`, with the official SDK `github.com/anthropics/anthropic-sdk-go/v2`. You write your code in a private copy of that module, `data/labs/ccar-f/`, and run it from there with `go run ./<lab-dir>`. The kit itself stays free of solutions (see [Where your code lives](../README.md#where-your-code-lives)).
 
 ## Steps
 
 1. **Dependencies:**
    ```bash
-   cd certs/ccar-f/labs
+   mkdir -p data/labs/ccar-f
+   cp certs/ccar-f/labs/go.mod certs/ccar-f/labs/go.sum data/labs/ccar-f/
+   cd data/labs/ccar-f
    go mod download
    ```
 2. **Credentials.** The easiest way is the browser sign-in with the `ant` CLI: run `ant auth login`. It uses a Claude Console account, which is separate from claude.ai, and the SDK picks it up without an API key.
    - The alternative is to create an API key in the Claude Console and `export ANTHROPIC_API_KEY=...`.
    - If Claude Code warns that its own `/login` is expiring, run `/login` there first. Otherwise Claude Code may switch to the Console sign-in and bill the Console organization.
-3. **First request.** Create `00-setup/main.go` that:
+3. **First request.** Create `data/labs/ccar-f/00-setup/main.go` that:
    - sends one user message to the model `claude-opus-5-5` with `client.Messages.New`;
    - prints `resp.StopReason`, `resp.Usage.InputTokens`, `resp.Usage.OutputTokens`, and the text of every `anthropic.TextBlock` (type-switch on `block.AsAny()`).
 4. **Observe stop reasons.** Run it again with `MaxTokens: 20` and a request for a long answer. Note the different stop reason.

@@ -1,6 +1,6 @@
 # CCDV-F labs
 
-CCDV-F and CCAR-F overlap. Labs that already exist under `certs/ccar-f/labs/` are reused here, each with a short add-on for what CCDV-F asks beyond them. Labs that only CCDV-F needs live in this folder, in their own Go module (`go.mod` here).
+CCDV-F and CCAR-F overlap. Labs that already exist under `certs/ccar-f/labs/` are reused here, each with a short add-on for what CCDV-F asks beyond them. Labs that only CCDV-F needs live in this folder, in their own Go module (`go.mod` here). Your code for them goes in `data/labs/ccdv-f/`, a private copy of this module, as described in [Where your code lives](../../ccar-f/labs/README.md#where-your-code-lives).
 
 | Lab | Objectives | Where | Week |
 |---|---|---|---|

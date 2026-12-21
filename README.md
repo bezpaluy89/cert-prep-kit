@@ -24,6 +24,7 @@ The skills don't depend on any particular exam. Each certification is defined in
 This repository holds only what describes an exam. Everything about the learner lives in `data/`, which this repository ignores. `data/` is its own git repository, meant to be pushed to a **private** remote. It holds:
 
 - progress, mistakes and every answered question;
+- your lab code, so a fresh clone of the kit has no solutions in it;
 - personal copies of official exam guides, which can't be redistributed.
 
 The skills commit to it locally after each session, and `/cert-progress sync` pushes it.
@@ -54,6 +55,7 @@ data/                      private, not in this repository
     results.jsonl          one line per answered question
     cheatsheet.md          personal decision rules (created by /cert-review)
     sessions/              one log file per quiz or mock session
+  labs/<cert>/             your lab code: a private copy of certs/<cert>/labs
     private/               personal copies of official guides
 ```
 

@@ -26,6 +26,8 @@ This repository prepares one learner for a sequence of certification exams. It h
 | `data/<id>/cheatsheet.md` | Personal "if X, prefer Y over Z" rules, written by `/cert-review` |
 | `data/<id>/sessions/` | One log file per quiz or mock session |
 | `data/<id>/private/` | Personal copies of official guides and other material that must never be published |
+| `data/<id>/notes/` | Study notes and day guides generated for the learner |
+| `data/labs/<cert>/` | The learner's lab code: a private copy of `certs/<cert>/labs/`'s Go module, with starter files copied in. Lab solutions never go under `certs/` |
 
 `certs/_template/` holds blank definition files, and `certs/_template/state/` holds blank state files.
 

@@ -57,6 +57,7 @@ Afterwards, update the objective's row in `progress.md`:
 
 **Introducing a lab:**
 - Read `labs/<NN>/README.md` and explain the goal and the first concrete step.
+- The learner's code lives in `data/labs/<lab-cert>/`, a private copy of the lab's Go module, never under `certs/`. `<lab-cert>` is the cert folder that owns the lab, which can differ from the active cert (CCDV-F reuses CCAR-F labs). If the copy doesn't exist yet, copy the module's `go.mod` and `go.sum` into it. If the lab ships starter files, copy them into `data/labs/<lab-cert>/<NN>/` unless they are already there.
 - Point to the doc pages the learner will need.
 - Don't write the solution.
 
