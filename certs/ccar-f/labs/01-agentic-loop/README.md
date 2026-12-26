@@ -51,7 +51,7 @@ All checkboxes above are met, plus:
   2. A refund attempt with no identity given.
   3. An unknown order ID.
   4. "I want to talk to a person."
-- [ ] `/cert-study review labs/01-agentic-loop` finds no AP01–AP05 issues.
+- [ ] `/cert-study review data/labs/ccar-f/01-agentic-loop` finds no AP01–AP05 issues.
 
 ## Hints
 

@@ -1,6 +1,6 @@
 ---
 name: cert-study
-description: Run a short study session for the active certification — one objective or task statement explained as tradeoffs, check questions, then the matching lab and a review of the learner's lab code. Use when the learner wants to learn, continue the plan, start or submit a lab.
+description: Run a short study session for the active certification — one objective or task statement explained as tradeoffs, check questions, then the matching lab and a review of the learner's lab code or day practice. Use when the learner wants to learn, continue the plan, start or submit a lab, or submit day practice.
 argument-hint: "[cert-id] [objective-id | next | lab <NN> | review <path>]"
 ---
 
@@ -26,7 +26,7 @@ If today's objective has open entries in `mistakes.md` (from earlier quizzes or 
 | (none) or `next` | Use the cert's `plan.md` and today's date to find today's task. If the learner is behind, pick the first unfinished objective in plan order and say how far behind they are. |
 | `<objective-id>` (e.g. `1.4`) | That objective |
 | `lab <NN>` | Introduce that lab: goal, the objectives it covers, the first step |
-| `review <path>` | Review the learner's lab code (step 4) |
+| `review <path>` | Review the learner's lab code or day practice (step 4). `<path>` is a lab folder or a single file |
 
 Tell the learner in one line what today's session covers and how long it should take.
 
@@ -63,6 +63,7 @@ Afterwards, update the objective's row in `progress.md`:
 
 **Reviewing a lab** (`review <path>`, or when the learner says they're done):
 1. Read the learner's code and the lab's acceptance criteria.
+   - **Day practice instead of a lab.** If `<path>` is a practice file rather than a lab folder (for example `data/labs/ccar-f/00-setup/day3.go`), there are no acceptance criteria. Use the practice tasks from the matching day guide in `data/<id>/notes/` (the guide whose practice section names that file) as the criteria, and read the learner's notes file next to it (for example `day3-notes.md`). Report each task as done, partly done or missing, and check that the notes record what the learner observed. If the step it belongs to is marked **next** under "Plan position" in `progress.md` and every task is done, mark the step done and move **next** forward.
 2. If it's runnable and safe, run it or its tests (ask before anything that calls a paid API).
 3. Report each acceptance criterion as met or not met, with `file:line` references.
 4. Name any anti-pattern you see, using its AP tag, and add an entry for it in `mistakes.md` (scenario `-`, task-id of the objective, box 1). Fill in "Misconception" from what the code reveals. It will come back in `due` reviews like a quiz miss.
